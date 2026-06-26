@@ -1,0 +1,28 @@
+{
+  "name": "youtube-outreach",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Intelligent assistant to find YouTube creators with public emails and reach out with AI-generated, personalized messages via Gmail.",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev --workspace server",
+    "dev:client": "npm run dev --workspace client",
+    "build": "npm run build --workspace server && npm run build --workspace client",
+    "build:server": "npm run build --workspace server",
+    "build:client": "npm run build --workspace client",
+    "start": "npm run start --workspace server",
+    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace client",
+    "postinstall": "echo \"Dependencies installed. Copy .env.example to server/.env and configure it, then run: npm run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
