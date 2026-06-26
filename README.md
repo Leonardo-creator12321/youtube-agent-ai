@@ -186,3 +186,49 @@ youtube-outreach/
 - **"redirect_uri_mismatch" from Google** — the redirect URI in the Cloud Console must exactly equal `GOOGLE_REDIRECT_URI`.
 - **OAuth "access blocked / app not verified"** — add your Google account as a **Test user** on the OAuth consent screen while the app is in testing.
 - **Quota exceeded** — the YouTube Data API has a daily quota; searches that enrich many channels consume more units. Narrow your queries or wait for the quota to reset.
+
+---
+
+## Deploy to the cloud (one click)
+
+You can deploy this app to **Railway** so it runs 24/7 in the cloud and you can access it from any device (including your phone).
+
+### Steps:
+
+1. Click the button below:
+
+   [![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template/github/Leonardo-creator12321/youtube-agent-ai)
+
+   Or go to [railway.app](https://railway.app), click **New Project → Deploy from GitHub repo**, and select `youtube-agent-ai`.
+
+2. Railway will ask you to set **environment variables**. Paste these:
+
+   | Variable | Value |
+   |----------|-------|
+   | `YOUTUBE_API_KEY` | Your YouTube Data API key |
+   | `AI_API_KEY` | Your OpenAI API key |
+   | `AI_BASE_URL` | `https://api.openai.com/v1` |
+   | `AI_MODEL` | `gpt-4o-mini` |
+   | `GOOGLE_CLIENT_ID` | Your OAuth Client ID |
+   | `GOOGLE_CLIENT_SECRET` | Your OAuth Client Secret |
+   | `GOOGLE_REDIRECT_URI` | `https://YOUR-APP.up.railway.app/api/auth/google/callback` |
+   | `CORS_ORIGIN` | `https://YOUR-APP.up.railway.app` |
+   | `DATABASE_PATH` | `./data/outreach.db` |
+
+   > Replace `YOUR-APP.up.railway.app` with the URL Railway gives you after deploy.
+
+3. Wait ~2 minutes. Railway builds and starts the app.
+
+4. Open the public URL it gives you — your app is live!
+
+5. Go to **Settings** inside the app and click **Connect Google account** to link your Gmail.
+
+### Important note for Google OAuth on Railway:
+
+After you deploy and know your Railway URL (e.g. `https://youtube-agent-ai-production.up.railway.app`), go to the [Google Cloud Console](https://console.cloud.google.com/apis/credentials) and add this as an **Authorized redirect URI**:
+
+```
+https://youtube-agent-ai-production.up.railway.app/api/auth/google/callback
+```
+
+Then update the `GOOGLE_REDIRECT_URI` variable in Railway to match.
